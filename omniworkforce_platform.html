@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniWorkforce - Referral Force & Platform</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --surface: #ffffff;
+            --surface-card: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --accent-cyan: #0284c7;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ==================== LOGIN VIEW ==================== */
+        #loginView {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f4f8;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.06) 0%, transparent 40%);
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-header {
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            flex-shrink: 0;
+        }
+
+        .login-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .login-subtitle {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .text-input, .select-input, .textarea-input, .file-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .file-input {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .text-input, .select-input {
+            padding-left: 42px;
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .select-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .text-input:focus, .select-input:focus, .textarea-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        /* ==================== MAIN WORKSPACE ==================== */
+        #appView {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .top-navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo-circle {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        .portal-pill {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .notif-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .notif-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary-border);
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--surface);
+        }
+
+        /* Notification Dropdown */
+        .notif-dropdown {
+            position: absolute;
+            right: 50px;
+            top: 50px;
+            width: 340px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.active {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .notif-dropdown-header h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .notif-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .notif-item:hover {
+            background: #f8fafc;
+        }
+
+        .notif-item.unread {
+            background: var(--primary-light);
+        }
+
+        .notif-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .notif-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+
+        .app-body {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+        }
+
+        /* Main Workspace */
+        .main-content {
+            flex: 1;
+            padding: 32px 36px;
+            overflow-y: auto;
+            max-width: 1400px;
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .sub-tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sub-tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Metrics Row */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .metric-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--success);
+            letter-spacing: -0.5px;
+        }
+
+        .metric-footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Dashboard Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media(max-width: 1100px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        .dash-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dash-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .dash-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Goal Progress Circle */
+        .goal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .goal-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0deg 144deg, var(--border) 144deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .goal-circle-inner {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .goal-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .goal-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .goal-label {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Application Forms List */
+        .form-link-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-link-info h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .form-link-info p {
+            font-size: 0.75rem;
+            color: var(--success);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Top Hunters Leaderboard */
+        .leaderboard-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .leaderboard-row:last-child { border-bottom: none; }
+
+        .hunter-rank {
+            width: 28px;
+            height: 28px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .hunter-info {
+            flex: 1;
+            margin-left: 12px;
+        }
+
+        .hunter-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .hunter-hires {
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Main Board / Feed Styles */
+        .main-board-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        @media(max-width: 1000px) {
+            .main-board-layout { grid-template-columns: 1fr; }
+        }
+
+        .post-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .post-author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-avatar {
+            width: 38px;
+            height: 38px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .post-author-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .post-role-tag {
+            font-size: 0.7rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .post-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .post-body {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .post-image-container {
+            margin-top: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            max-height: 320px;
+            background: #f1f5f9;
+        }
+
+        .post-image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-reactions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .reaction-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .reaction-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary-border);
+        }
+
+        .reaction-btn.reacted {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary-border);
+        }
+
+        /* Gmail-style Email Client Layout */
+        .gmail-container {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            min-height: 600px;
+        }
+
+        @media(max-width: 768px) {
+            .gmail-container { grid-template-columns: 1fr; }
+        }
+
+        .gmail-sidebar {
+            background: #f8fafc;
+            border-right: 1px solid var(--border);
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .compose-btn-wrapper {
+            padding: 4px;
+        }
+
+        .gmail-compose-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .gmail-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .gmail-nav-item {
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.15s;
+        }
+
+        .gmail-nav-item:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .gmail-nav-item.active {
+            background: #dbeafe;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .gmail-main-pane {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+
+        .gmail-toolbar {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+        }
+
+        .gmail-email-list {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .gmail-email-row {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .gmail-email-row:hover {
+            background: #f8fafc;
+            box-shadow: inset 2px 0 0 var(--primary);
+        }
+
+        .gmail-email-row.unread {
+            font-weight: 700;
+            background: #fdfefe;
+        }
+
+        .gmail-sender {
+            width: 180px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gmail-subject-snippet {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gmail-subject-snippet strong {
+            color: var(--text-main);
+        }
+
+        .gmail-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Compose Email Modal View */
+        .compose-modal {
+            position: fixed;
+            bottom: 0;
+            right: 40px;
+            width: 500px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            z-index: 200;
+        }
+
+        .compose-modal.active {
+            display: flex;
+        }
+
+        .compose-header {
+            background: #0f172a;
+            color: white;
+            padding: 12px 16px;
+            border-top-left-radius: 11px;
+            border-top-right-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .compose-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* General Content Card */
+        .content-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .table-responsive { width: 100%; overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fbfcfe; }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-verified { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+        .status-pending { background: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; }
+        .status-interview { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast-bubble {
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. LOGIN SCREEN ==================== -->
+    <div id="loginView">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-circle">
+                    <svg class="icon" style="width:24px; height:24px; color:#fff;" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </div>
+                <div>
+                    <div class="login-title">OmniWorkforce</div>
+                    <div class="login-subtitle">Referral Force & Portal Access</div>
+                </div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="userRole">User Role</label>
+                    <div class="input-wrapper">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <select id="userRole" class="select-input" required>
+                            <option value="" disabled selected>Select system role...</option>
+                            <option value="Admin Office">Admin Office</option>
+                            <option value="Recruiters & HR">Recruiters & HR</option>
+                            <option value="Payroll Officers">Payroll Officers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="usernameInput">Employee / Agent ID Number</label>
+                    <div class="input-wrapper">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+                        <input type="number" id="usernameInput" class="text-input" placeholder="e.g. 44201" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPass">Password</label>
+                    <div class="input-wrapper">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <input type="password" id="loginPass" class="text-input" placeholder="••••••••" value="test" required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Sign In</span>
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 2. MAIN SYSTEM WORKSPACE ==================== -->
+    <div id="appView">
+        <header class="top-navbar">
+            <div class="brand-cluster">
+                <div class="brand-logo-circle">
+                    <svg class="icon" style="width:20px; height:20px; color:#fff;" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>OmniWorkforce</h1>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="portal-pill" id="headerRolePill">Referral Force Active</div>
+                
+                <!-- Notification Bell Icon with Dropdown -->
+                <div class="notif-btn" onclick="toggleNotifDropdown(event)" title="Notifications">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="notif-badge" id="notifBadge">3</span>
+                </div>
+
+                <!-- Notification Dropdown Menu -->
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-dropdown-header">
+                        <h4>System Notifications</h4>
+                        <span style="font-size:0.75rem; color:var(--primary); cursor:pointer; font-weight:600;" onclick="markAllNotifsRead()">Mark all read</span>
+                    </div>
+                    <div id="notifListContainer">
+                        <div class="notif-item unread" onclick="markNotifRead(this)">
+                            <div class="notif-title">New Candidate Onboarded</div>
+                            <div class="notif-desc">Maria Santos successfully completed Day 90 milestone.</div>
+                        </div>
+                        <div class="notif-item unread" onclick="markNotifRead(this)">
+                            <div class="notif-title">Payroll Cutoff Reminder</div>
+                            <div class="notif-desc">Bi-monthly payroll sync is scheduled for Friday at 5:00 PM.</div>
+                        </div>
+                        <div class="notif-item unread" onclick="markNotifRead(this)">
+                            <div class="notif-title">New Main Board Comment</div>
+                            <div class="notif-desc">Recruitment Lead posted a celebration update.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">Log out</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="nav-item active" onclick="switchNavTab('main-dash', this)">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span id="dashNavText">Dashboard</span>
+                </div>
+                
+                <!-- Universal Company Main Board Feed tab for all staff roles -->
+                <div class="nav-item" onclick="switchNavTab('main-board', this)">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Main Board Feed</span>
+                </div>
+
+                <!-- Gmail Email & Department Messaging tab -->
+                <div class="nav-item" onclick="switchNavTab('messages', this)">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>Department Email</span>
+                </div>
+
+                <!-- ATS & Payroll Sync tab exclusively shown for Payroll Officers -->
+                <div class="nav-item" id="sidebarAtsSyncTab" style="display: none;" onclick="switchNavTab('ats-pipeline', this)">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    <span>ATS & Payroll Sync</span>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+
+                <!-- Sub Navigation Tabs matching referral design -->
+                <div class="sub-tabs" id="subTabsContainer">
+                    <button class="sub-tab-btn active" onclick="switchSubTab('dashboard-view', this)">Dashboard</button>
+                    <button class="sub-tab-btn" onclick="switchSubTab('applicants-view', this)">My Applicants</button>
+                </div>
+
+                <!-- DYNAMIC DASHBOARD CONTAINER -->
+                <div id="dynamicDashboardArea">
+                    <!-- DASHBOARD VIEW PANEL (Default / Referral Force) -->
+                    <div id="sub-dashboard-view" class="sub-panel active">
+                        
+                        <!-- Metrics Row -->
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Pending Pipeline</span>
+                                    <svg class="icon" style="color:var(--warning);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </div>
+                                <div class="metric-value" style="color:var(--warning);">₱15,000</div>
+                                <div class="metric-footer">Click for breakdown ↗</div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Validated & Ready</span>
+                                    <svg class="icon" style="color:var(--success);" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <div class="metric-value">₱2,500</div>
+                                <div class="metric-footer">Click for breakdown ↗</div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Overall Earnings</span>
+                                    <svg class="icon" style="color:var(--accent-cyan);" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                </div>
+                                <div class="metric-value" style="color:var(--accent-cyan);">₱42,500</div>
+                                <div class="metric-footer">Click for breakdown ↗</div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Conversion Rate</span>
+                                    <svg class="icon" style="color:var(--primary);" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                </div>
+                                <div class="metric-value" style="color:var(--primary);">36%</div>
+                                <div class="metric-footer">Click for breakdown ↗</div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Column Cards Layout -->
+                        <div class="dashboard-grid">
+                            
+                            <!-- Hire Goal -->
+                            <div class="dash-card">
+                                <h3>July Hire Goal</h3>
+                                <p>Track your monthly target.</p>
+                                <div class="goal-container">
+                                    <div class="goal-circle">
+                                        <div class="goal-circle-inner">
+                                            <div class="goal-number">2</div>
+                                            <div class="goal-sub">OF 5</div>
+                                        </div>
+                                    </div>
+                                    <div class="goal-label">40% to Goal</div>
+                                </div>
+                            </div>
+
+                            <!-- Application Forms Links -->
+                            <div class="dash-card">
+                                <h3>My Application Forms</h3>
+                                <p>Your unique links for applicant sourcing.</p>
+                                
+                                <div class="form-link-item">
+                                    <div class="form-link-info">
+                                        <h4>Foundever</h4>
+                                        <p>T1 PAYOUT: ₱2,500</p>
+                                    </div>
+                                    <button class="copy-btn" onclick="copyLink('https://omniworkforce.ph/apply/foundever?ref=AGENT442')">Copy</button>
+                                </div>
+
+                                <div class="form-link-item">
+                                    <div class="form-link-info">
+                                        <h4>Alorica</h4>
+                                        <p>T1 PAYOUT: ₱1,000</p>
+                                    </div>
+                                    <button class="copy-btn" onclick="copyLink('https://omniworkforce.ph/apply/alorica?ref=AGENT442')">Copy</button>
+                                </div>
+                            </div>
+
+                            <!-- Top Hunters Leaderboard -->
+                            <div class="dash-card">
+                                <h3>Top Hunters</h3>
+                                <p>July 2026 Rankings</p>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank">1</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Mark Mendoza</div>
+                                    </div>
+                                    <div class="hunter-hires">18 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank">2</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Sarah Jenkins</div>
+                                    </div>
+                                    <div class="hunter-hires">14 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank">3</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Arsen</div>
+                                    </div>
+                                    <div class="hunter-hires">9 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row" style="background: rgba(37,99,235,0.06); border-radius: 8px; padding: 10px; margin-top: 6px;">
+                                    <div class="hunter-rank" style="background:var(--primary); color:#fff;">5</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name" style="color:var(--primary);">You</div>
+                                    </div>
+                                    <div class="hunter-hires">3 HIRES</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- APPLICANTS VIEW PANEL -->
+                    <div id="sub-applicants-view" class="sub-panel" style="display: none;">
+                        <div class="dash-card">
+                            <h3>My Referred Applicants & Pipeline Actions</h3>
+                            <p>Manage candidate profiles, job offer details, BPO application statuses, and platform payouts.</p>
+                            
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Applicant Profile</th>
+                                            <th>Job Offer Details</th>
+                                            <th>Application Status (BPO)</th>
+                                            <th>Payout Status (Platform)</th>
+                                            <th>Pipeline Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <strong>Maria Santos</strong><br>
+                                                <small style="color:var(--text-muted);">maria.s@gmail.com</small>
+                                            </td>
+                                            <td>
+                                                <strong>Healthcare Voice</strong><br>
+                                                <small style="color:var(--success);">₱28,000 / mo + Benefits</small>
+                                            </td>
+                                            <td><span class="status-pill status-verified">Verified by Admin</span></td>
+                                            <td><span class="status-pill status-verified">₱5,000 (Credited)</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding:6px 12px; font-size:0.75rem; width:auto;" onclick="showToast('Viewing applicant profile details.')">View Profile</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <strong>Carlos Reyes</strong><br>
+                                                <small style="color:var(--text-muted);">carlos.r@yahoo.com</small>
+                                            </td>
+                                            <td>
+                                                <strong>Fintech Chat</strong><br>
+                                                <small style="color:var(--success);">₱32,000 / mo + Night Diff</small>
+                                            </td>
+                                            <td><span class="status-pill status-interview">Initial Interview</span></td>
+                                            <td><span class="status-pill status-pending">Pending Cutoff</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding:6px 12px; font-size:0.75rem; width:auto;" onclick="showToast('Advancing applicant pipeline stage.')">Advance Stage</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <strong>Jasmine Tan</strong><br>
+                                                <small style="color:var(--text-muted);">jasmine.t@outlook.com</small>
+                                            </td>
+                                            <td>
+                                                <strong>Foundever Voice</strong><br>
+                                                <small style="color:var(--success);">₱26,000 / mo</small>
+                                            </td>
+                                            <td><span class="status-pill status-pending">Pending Application</span></td>
+                                            <td><span class="status-pill status-pending">Pending Verification</span></td>
+                                            <td>
+                                                <button class="btn-primary" style="padding:6px 12px; font-size:0.75rem; width:auto;" onclick="showToast('Reviewing applicant documents.')">Review Docs</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATS & PAYROLL PIPELINE PANEL (Payroll Officer view) -->
+                <div id="sub-ats-pipeline" class="sub-panel" style="display: none;">
+                    <div class="dash-card">
+                        <h3>Payroll Staff Portal & Sync</h3>
+                        <p>Receives accurate, auto-synced hiring data without needing manual re-entry.</p>
+                        
+                        <div class="metrics-grid" style="margin-bottom: 20px;">
+                            <div class="metric-card">
+                                <div class="metric-header">Auto-Synced Records</div>
+                                <div class="metric-value" style="color:var(--primary);">14</div>
+                                <div class="metric-footer">Ready for cutoff calculation</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Manual Re-Entry Required</div>
+                                <div class="metric-value" style="color:var(--success);">0</div>
+                                <div class="metric-footer">Fully automated pipeline</div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Employee ID</th>
+                                        <th>Full Name</th>
+                                        <th>Account Position</th>
+                                        <th>Base Salary</th>
+                                        <th>Sync Source</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>EMP-8821</code></td>
+                                        <td><strong>Maria Santos</strong></td>
+                                        <td>Healthcare Voice Representative</td>
+                                        <td>₱28,000</td>
+                                        <td>ATS Direct Sync</td>
+                                        <td><span class="status-pill status-verified">Auto-Synced</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>EMP-8822</code></td>
+                                        <td><strong>Carlos Reyes</strong></td>
+                                        <td>Fintech Chat Associate</td>
+                                        <td>₱32,000</td>
+                                        <td>ATS Direct Sync</td>
+                                        <td><span class="status-pill status-verified">Auto-Synced</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>EMP-8823</code></td>
+                                        <td><strong>Jasmine Tan</strong></td>
+                                        <td>Foundever Voice Specialist</td>
+                                        <td>₱26,000</td>
+                                        <td>Referral Onboarding</td>
+                                        <td><span class="status-pill status-verified">Auto-Synced</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPANY MAIN BOARD FEED PANEL WITH TOP HIRED AGENTS LEADERBOARD -->
+                <div id="sub-main-board" class="sub-panel" style="display: none;">
+                    <div class="main-board-layout">
+                        <!-- Left Column: Post Creator & Live Feed -->
+                        <div>
+                            <div class="dash-card" style="margin-bottom: 24px;">
+                                <h3>Post to Company Main Board</h3>
+                                <p>Share company-wide updates, payroll announcements, or recruitment notices across all departments.</p>
+                                
+                                <form id="mainBoardPostForm" onsubmit="handleMainBoardPost(event)">
+                                    <div class="form-group" style="margin-bottom: 12px;">
+                                        <textarea id="postContentInput" class="textarea-input" placeholder="Type your department announcement or update here..." required></textarea>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 12px;">
+                                        <label class="form-label" style="margin-bottom: 4px;">Attach Image File</label>
+                                        <input type="file" id="postImageFileInput" class="file-input" accept="image/*">
+                                    </div>
+                                    <button type="submit" class="btn-primary" style="width: auto; padding: 8px 20px;">Publish Announcement</button>
+                                </form>
+                            </div>
+
+                            <h3 style="margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">Live Company Feed</h3>
+                            <div id="mainBoardFeedContainer">
+                                <div class="post-card">
+                                    <div class="post-header">
+                                        <div class="post-author-info">
+                                            <div class="post-avatar">AO</div>
+                                            <div>
+                                                <div class="post-author-name">Admin Office Manager</div>
+                                                <span class="post-role-tag">Admin Office</span>
+                                            </div>
+                                        </div>
+                                        <div class="post-time">Today, 9:30 AM</div>
+                                    </div>
+                                    <div class="post-body">
+                                        📢 Reminder to all department heads: The mid-month payroll cutoff and referral bonus verification deadline is this coming Friday at 5:00 PM. Please ensure all applicant milestones are validated!
+                                    </div>
+                                    <div class="post-reactions">
+                                        <button class="reaction-btn" onclick="toggleReaction(this)">👍 Like <span class="count">14</span></button>
+                                        <button class="reaction-btn" onclick="toggleReaction(this)">🎉 Celebrate <span class="count">8</span></button>
+                                        <button class="reaction-btn" onclick="toggleReaction(this)">💡 Insightful <span class="count">5</span></button>
+                                    </div>
+                                </div>
+
+                                <div class="post-card">
+                                    <div class="post-header">
+                                        <div class="post-author-info">
+                                            <div class="post-avatar">HR</div>
+                                            <div>
+                                                <div class="post-author-name">Recruitment Lead</div>
+                                                <span class="post-role-tag">Recruiters & HR</span>
+                                            </div>
+                                        </div>
+                                        <div class="post-time">Yesterday, 4:15 PM</div>
+                                    </div>
+                                    <div class="post-body">
+                                        🎉 Great news team! We successfully hit 48 new hires this month across the Healthcare Voice and Fintech Chat accounts. Keep up the amazing work with the Referral Force links!
+                                    </div>
+                                    <div class="post-image-container">
+                                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80" alt="Team success" onerror="this.parentElement.style.display='none'">
+                                    </div>
+                                    <div class="post-reactions">
+                                        <button class="reaction-btn reacted" onclick="toggleReaction(this)">👍 Like <span class="count">25</span></button>
+                                        <button class="reaction-btn" onclick="toggleReaction(this)">🎉 Celebrate <span class="count">19</span></button>
+                                        <button class="reaction-btn" onclick="toggleReaction(this)">💡 Insightful <span class="count">7</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Top Hired Agents Board -->
+                        <div>
+                            <div class="dash-card">
+                                <h3>🏆 Top Hired Agents</h3>
+                                <p>Company-wide monthly rankings.</p>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank" style="background:#ffd700; color:#0f172a; border-color:#e6c200;">1</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Mark Mendoza</div>
+                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Healthcare Voice</div>
+                                    </div>
+                                    <div class="hunter-hires">18 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank" style="background:#c0c0c0; color:#0f172a; border-color:#a8a8a8;">2</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Sarah Jenkins</div>
+                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Fintech Chat</div>
+                                    </div>
+                                    <div class="hunter-hires">14 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank" style="background:#cd7f32; color:#fff; border-color:#b06f28;">3</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Arsen Cruz</div>
+                                        <div style="font-size: 0.72rem; color: var(--text-muted);">US Telco</div>
+                                    </div>
+                                    <div class="hunter-hires">9 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank">4</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Beatriz Alonzo</div>
+                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Customer Support</div>
+                                    </div>
+                                    <div class="hunter-hires">7 HIRES</div>
+                                </div>
+
+                                <div class="leaderboard-row">
+                                    <div class="hunter-rank">5</div>
+                                    <div class="hunter-info">
+                                        <div class="hunter-name">Gabriel Mercado</div>
+                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Fintech Chat</div>
+                                    </div>
+                                    <div class="hunter-hires">5 HIRES</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GMAIL EMAIL & DEPARTMENT MESSAGING PANEL -->
+                <div id="sub-messages" class="sub-panel" style="display: none;">
+                    <div class="gmail-container">
+                        <!-- Gmail Sidebar -->
+                        <div class="gmail-sidebar">
+                            <div class="compose-btn-wrapper">
+                                <button class="gmail-compose-btn" onclick="openComposeModal()">
+                                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                                    <span>Compose</span>
+                                </button>
+                            </div>
+                            <div class="gmail-nav-list">
+                                <div class="gmail-nav-item active" onclick="filterEmails('inbox', this)">
+                                    <span>📥 Inbox</span>
+                                    <span style="background:var(--primary); color:#white; font-size:0.7rem; padding:2px 6px; border-radius:10px; color:#fff;" id="inboxCount">3</span>
+                                </div>
+                                <div class="gmail-nav-item" onclick="filterEmails('sent', this)">
+                                    <span>📤 Sent</span>
+                                </div>
+                                <div class="gmail-nav-item" onclick="filterEmails('starred', this)">
+                                    <span>⭐ Starred</span>
+                                </div>
+                            </div>
+                            <div style="margin-top:auto; font-size:0.75rem; color:var(--text-muted); padding-top:12px; border-top:1px solid var(--border);">
+                                <strong id="currentDeptEmailLabel">Department Mail</strong>
+                            </div>
+                        </div>
+
+                        <!-- Gmail Main Pane -->
+                        <div class="gmail-main-pane">
+                            <div class="gmail-toolbar">
+                                <div id="gmailFolderTitle" style="font-weight: 700; font-size: 0.95rem;">Inbox (Department Filtered)</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);" id="gmailUserEmailDisplay">user@omniworkforce.ph</div>
+                            </div>
+                            <div class="gmail-email-list" id="gmailEmailListContainer">
+                                <!-- Dynamically populated by user department -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- COMPOSE EMAIL MODAL -->
+    <div class="compose-modal" id="composeModal">
+        <div class="compose-header">
+            <span>New Department Message (Gmail Workspace)</span>
+            <span style="cursor:pointer; font-size:1.1rem;" onclick="closeComposeModal()">×</span>
+        </div>
+        <form class="compose-body" onsubmit="handleSendEmail(event)">
+            <div class="form-group" style="margin-bottom: 0;">
+                <input type="email" id="composeRecipient" class="text-input" placeholder="To (e.g. payroll@omniworkforce.ph)" style="padding-left:16px;" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <input type="text" id="composeSubject" class="text-input" placeholder="Subject" style="padding-left:16px;" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <textarea id="composeBody" class="textarea-input" placeholder="Compose your email message..." style="min-height:120px;" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:0;">Send Message</button>
+        </form>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        let currentLoggedInRole = 'Admin Office';
+        let currentLoggedInId = '0000';
+
+        // Department-specific email databases simulating Gmail inbox
+        const departmentEmails = {
+            'Admin Office': [
+                { id: 1, sender: 'hr-lead@omniworkforce.ph', subject: 'Monthly Headcount Report & Target Updates', snippet: 'Please review the attached recruitment summary for the active US Telco and Healthcare accounts...', time: '10:45 AM', unread: true, folder: 'inbox' },
+                { id: 2, sender: 'payroll-dept@omniworkforce.ph', subject: 'Bi-Monthly Cutoff Verification Complete', snippet: 'All 14 auto-synced records from Tally ERP have been successfully verified with zero manual discrepancies...', time: 'Yesterday', unread: false, folder: 'inbox' },
+                { id: 3, sender: 'executive@omniworkforce.ph', subject: 'Board Meeting Agenda: Q3 Expansion', snippet: 'Executives invite Admin Office managers to review regional performance benchmarks...', time: 'Aug 28', unread: false, folder: 'inbox' }
+            ],
+            'Recruiters & HR': [
+                { id: 4, sender: 'candidate-portal@omniworkforce.ph', subject: 'New Referral Application: Beatriz Alonzo', snippet: 'A new applicant has submitted their application via the Referral Force link for Customer Support Voice...', time: '9:15 AM', unread: true, folder: 'inbox' },
+                { id: 5, sender: 'admin-office@omniworkforce.ph', subject: 'Sourcing Target Approval for US Telco', snippet: 'Approval granted for boosting recruitment incentives across social channels...', time: 'Yesterday', unread: true, folder: 'inbox' },
+                { id: 6, sender: 'payroll-dept@omniworkforce.ph', subject: 'Bounty Payout Confirmation #442', snippet: 'Referral bounty for Maria Santos (Passed 90 Days) has been credited to payroll staging...', time: 'Aug 27', unread: false, folder: 'inbox' }
+            ],
+            'Payroll Officers': [
+                { id: 7, sender: 'ats-sync@omniworkforce.ph', subject: 'Tally ERP & ATS Auto-Sync Successful', snippet: '14 new employee records were synchronized automatically without requiring manual re-entry...', time: '8:30 AM', unread: true, folder: 'inbox' },
+                { id: 8, sender: 'hr-lead@omniworkforce.ph', subject: 'Payroll Milestone Verification: Carlos Reyes', snippet: 'Day 30 milestone achieved. Ready for cutoff calculation in the upcoming payroll cycle...', time: 'Yesterday', unread: false, folder: 'inbox' },
+                { id: 9, sender: 'finance@omniworkforce.ph', subject: 'Disbursement Schedule for September', snippet: 'Please note the adjusted banking cutoffs for the upcoming holiday week...', time: 'Aug 26', unread: false, folder: 'inbox' }
+            ]
+        };
+
+        let sentEmails = [];
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = document.getElementById('userRole').value;
+            const idNumber = document.getElementById('usernameInput').value || '0000';
+            currentLoggedInRole = role;
+            currentLoggedInId = idNumber;
+
+            document.getElementById('loginView').style.display = 'none';
+            document.getElementById('appView').style.display = 'flex';
+            document.getElementById('headerRolePill').textContent = role;
+            document.getElementById('dashNavText').textContent = `${role} Dashboard`;
+
+            // Set Gmail user label
+            const emailHandle = role.toLowerCase().replace(/[^a-z]/g, '');
+            document.getElementById('gmailUserEmailDisplay').textContent = `${emailHandle}@omniworkforce.ph`;
+            document.getElementById('currentDeptEmailLabel').textContent = `${role} Mailbox`;
+
+            loadEmailFolder('inbox');
+
+            // Reset visibility
+            document.getElementById('sidebarAtsSyncTab').style.display = 'none';
+
+            if (role === 'Payroll Officers') {
+                // Show ATS & Payroll Sync sidebar tab exclusively for Payroll Officers
+                document.getElementById('sidebarAtsSyncTab').style.display = 'flex';
+                document.getElementById('subTabsContainer').style.display = 'none';
+                document.getElementById('sub-dashboard-view').style.display = 'none';
+                document.getElementById('sub-applicants-view').style.display = 'none';
+                document.getElementById('sub-ats-pipeline').style.display = 'block';
+                document.getElementById('sub-main-board').style.display = 'none';
+                document.getElementById('sub-messages').style.display = 'none';
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                document.getElementById('sidebarAtsSyncTab').classList.add('active');
+
+                showToast(`Welcome Payroll Staff (ID #${idNumber}): Auto-sync active.`);
+            } else if (role === 'Recruiters & HR') {
+                // HR & Recruitment Staff specialized dashboard layout
+                document.getElementById('subTabsContainer').style.display = 'none';
+                document.getElementById('sub-ats-pipeline').style.display = 'none';
+                document.getElementById('sub-main-board').style.display = 'none';
+                document.getElementById('sub-messages').style.display = 'none';
+                document.getElementById('sub-dashboard-view').style.display = 'block';
+                document.getElementById('sub-dashboard-view').innerHTML = `
+                    <div class="dash-card">
+                        <h3>HR & Recruitment Staff Portal</h3>
+                        <p>Simplifies candidate status tracking and eliminates repetitive manual data updates.</p>
+                        
+                        <div class="metrics-grid" style="margin-bottom: 20px;">
+                            <div class="metric-card">
+                                <div class="metric-header">Active Sourcing Pipeline</div>
+                                <div class="metric-value" style="color:var(--primary);">24</div>
+                                <div class="metric-footer">Auto-tracked via Referral Force</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Manual Re-Entry Reduced</div>
+                                <div class="metric-value" style="color:var(--success);">100%</div>
+                                <div class="metric-footer">Automated ATS integration</div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top:24px; margin-bottom:12px;">Candidate Status Tracking Queue</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Candidate ID</th>
+                                        <th>Full Name</th>
+                                        <th>Position</th>
+                                        <th>Current Status</th>
+                                        <th>Automated Update</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>CAND-301</code></td>
+                                        <td><strong>Beatriz Alonzo</strong></td>
+                                        <td>Customer Support Voice</td>
+                                        <td><span class="status-pill status-pending">Initial Screening</span></td>
+                                        <td>Auto-synced from Portal</td>
+                                        <td><button class="btn-primary" style="padding:6px 12px; font-size:0.75rem; width:auto;" onclick="showToast('Candidate status advanced successfully.')">Advance Stage</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>CAND-302</code></td>
+                                        <td><strong>Gabriel Mercado</strong></td>
+                                        <td>Fintech Chat Associate</td>
+                                        <td><span class="status-pill status-verified">Operations Interview</span></td>
+                                        <td>Auto-synced from Portal</td>
+                                        <td><button class="btn-primary" style="padding:6px 12px; font-size:0.75rem; width:auto;" onclick="showToast('Candidate status advanced successfully.')">Advance Stage</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                showToast(`Welcome HR Staff (ID #${idNumber}): Candidate tracking active.`);
+            } else if (role === 'Admin Office') {
+                // Admin Office / Managers specialized dashboard layout
+                document.getElementById('subTabsContainer').style.display = 'none';
+                document.getElementById('sub-ats-pipeline').style.display = 'none';
+                document.getElementById('sub-main-board').style.display = 'none';
+                document.getElementById('sub-messages').style.display = 'none';
+                document.getElementById('sub-dashboard-view').style.display = 'block';
+                document.getElementById('sub-dashboard-view').innerHTML = `
+                    <div class="dash-card">
+                        <h3>Admin Office & Managers Portal</h3>
+                        <p>Accesses real-time progress reports and accurate recruitment metrics.</p>
+                        
+                        <div class="metrics-grid" style="margin-bottom: 20px;">
+                            <div class="metric-card">
+                                <div class="metric-header">Total Monthly Hires</div>
+                                <div class="metric-value" style="color:var(--primary);">48</div>
+                                <div class="metric-footer">+18% vs last month</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Payroll Sync Accuracy</div>
+                                <div class="metric-value" style="color:var(--success);">99.8%</div>
+                                <div class="metric-footer">Zero manual discrepancies</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Active Referral Payouts</div>
+                                <div class="metric-value" style="color:var(--warning);">₱124,500</div>
+                                <div class="metric-footer">Queued for next cutoff</div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top:24px; margin-bottom:12px;">Real-Time Department Progress Reports</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Department / Account</th>
+                                        <th>Target Headcount</th>
+                                        <th>Current Filled</th>
+                                        <th>Conversion %</th>
+                                        <th>Status Report</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Healthcare Voice Account</strong></td>
+                                        <td>50</td>
+                                        <td>46</td>
+                                        <td>92%</td>
+                                        <td><span class="status-pill status-verified">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fintech Chat Support</strong></td>
+                                        <td>30</td>
+                                        <td>24</td>
+                                        <td>80%</td>
+                                        <td><span class="status-pill status-verified">Optimal</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>US Telco Operations</strong></td>
+                                        <td>40</td>
+                                        <td>29</td>
+                                        <td>72%</td>
+                                        <td><span class="status-pill status-pending">Needs Sourcing Boost</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                showToast(`Welcome Admin Manager (ID #${idNumber}): Real-time reports loaded.`);
+            } else {
+                showToast(`Welcome back, ID #${idNumber}! (${role})`);
+            }
+        });
+
+        function logout() {
+            document.getElementById('appView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+            location.reload();
+        }
+
+        function switchSubTab(tabId, btn) {
+            document.querySelectorAll('.sub-panel').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(`sub-${tabId}`).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function switchNavTab(tabId, el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+
+            // Hide all main panel groups first
+            document.getElementById('sub-dashboard-view').style.display = 'none';
+            document.getElementById('sub-applicants-view').style.display = 'none';
+            document.getElementById('sub-ats-pipeline').style.display = 'none';
+            document.getElementById('sub-main-board').style.display = 'none';
+            document.getElementById('sub-messages').style.display = 'none';
+
+            if (tabId === 'main-dash') {
+                document.getElementById('sub-dashboard-view').style.display = 'block';
+                if (currentLoggedInRole === 'Admin Office' || currentLoggedInRole === 'Recruiters & HR') {
+                    document.getElementById('subTabsContainer').style.display = 'none';
+                } else {
+                    document.getElementById('subTabsContainer').style.display = 'flex';
+                }
+            } else if (tabId === 'main-board') {
+                document.getElementById('sub-main-board').style.display = 'block';
+                document.getElementById('subTabsContainer').style.display = 'none';
+            } else if (tabId === 'messages') {
+                document.getElementById('sub-messages').style.display = 'block';
+                document.getElementById('subTabsContainer').style.display = 'none';
+                loadEmailFolder('inbox');
+            } else if (tabId === 'ats-pipeline') {
+                document.getElementById('sub-ats-pipeline').style.display = 'block';
+                document.getElementById('subTabsContainer').style.display = 'none';
+            }
+        }
+
+        /* Notifications Dropdown Logic */
+        function toggleNotifDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        window.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('notifDropdown');
+            if (dropdown && dropdown.classList.contains('active')) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        function markNotifRead(item) {
+            item.classList.remove('unread');
+            updateNotifBadgeCount();
+        }
+
+        function markAllNotifsRead() {
+            document.querySelectorAll('.notif-item').forEach(i => i.classList.remove('unread'));
+            updateNotifBadgeCount();
+            showToast('All notifications marked as read.');
+        }
+
+        function updateNotifBadgeCount() {
+            const unreadCount = document.querySelectorAll('.notif-item.unread').length;
+            const badge = document.getElementById('notifBadge');
+            badge.textContent = unreadCount;
+            if (unreadCount === 0) badge.style.display = 'none';
+        }
+
+        /* Gmail Email Client Logic */
+        function loadEmailFolder(folderName) {
+            const container = document.getElementById('gmailEmailListContainer');
+            container.innerHTML = '';
+
+            let emails = [];
+            if (folderName === 'sent') {
+                emails = sentEmails;
+                document.getElementById('gmailFolderTitle').textContent = 'Sent Department Messages';
+            } else if (folderName === 'starred') {
+                emails = (departmentEmails[currentLoggedInRole] || []).filter(e => e.starred);
+                document.getElementById('gmailFolderTitle').textContent = 'Starred Department Emails';
+            } else {
+                emails = departmentEmails[currentLoggedInRole] || [];
+                document.getElementById('gmailFolderTitle').textContent = `Inbox (${currentLoggedInRole} Mail)`;
+                document.getElementById('inboxCount').textContent = emails.filter(e => e.unread).length;
+            }
+
+            if (emails.length === 0) {
+                container.innerHTML = `<div style="padding: 40px; text-align: center; color: var(--text-muted);">No messages found in this folder.</div>`;
+                return;
+            }
+
+            emails.forEach(email => {
+                const row = document.createElement('div');
+                row.className = `gmail-email-row ${email.unread ? 'unread' : ''}`;
+                row.innerHTML = `
+                    <div class="gmail-sender">${escapeHtml(email.sender)}</div>
+                    <div class="gmail-subject-snippet"><strong>${escapeHtml(email.subject)}</strong> — ${escapeHtml(email.snippet)}</div>
+                    <div class="gmail-date">${email.time}</div>
+                `;
+                row.onclick = () => {
+                    email.unread = false;
+                    row.classList.remove('unread');
+                    updateInboxCount();
+                    showToast(`Opened email from ${email.sender}`);
+                };
+                container.appendChild(row);
+            });
+        }
+
+        function filterEmails(folder, el) {
+            document.querySelectorAll('.gmail-nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            loadEmailFolder(folder);
+        }
+
+        function updateInboxCount() {
+            const unread = (departmentEmails[currentLoggedInRole] || []).filter(e => e.unread).length;
+            document.getElementById('inboxCount').textContent = unread;
+        }
+
+        function openComposeModal() {
+            document.getElementById('composeModal').classList.add('active');
+        }
+
+        function closeComposeModal() {
+            document.getElementById('composeModal').classList.remove('active');
+        }
+
+        function handleSendEmail(e) {
+            e.preventDefault();
+            const recipient = document.getElementById('composeRecipient').value.trim();
+            const subject = document.getElementById('composeSubject').value.trim();
+            const body = document.getElementById('composeBody').value.trim();
+            if (!recipient || !subject || !body) return;
+
+            const newEmail = {
+                id: Date.now(),
+                sender: `${currentLoggedInRole.toLowerCase().replace(/[^a-z]/g, '')}@omniworkforce.ph (To: ${recipient})`,
+                subject: subject,
+                snippet: body,
+                time: 'Just now',
+                unread: false,
+                folder: 'sent'
+            };
+
+            sentEmails.unshift(newEmail);
+            closeComposeModal();
+            document.getElementById('composeModal').querySelector('form').reset();
+            showToast(`Department email successfully sent to ${recipient}!`);
+        }
+
+        /* Main Board Post & File Upload Logic */
+        function handleMainBoardPost(e) {
+            e.preventDefault();
+            const content = document.getElementById('postContentInput').value.trim();
+            const fileInput = document.getElementById('postImageFileInput');
+            if (!content) return;
+
+            const initials = currentLoggedInRole === 'Admin Office' ? 'AO' : (currentLoggedInRole === 'Recruiters & HR' ? 'HR' : 'PO');
+            const authorName = currentLoggedInRole === 'Admin Office' ? 'Admin Manager' : (currentLoggedInRole === 'Recruiters & HR' ? 'HR Specialist' : 'Payroll Officer');
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(uploadEvent) {
+                    createPostNode(content, uploadEvent.target.result, initials, authorName);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                createPostNode(content, null, initials, authorName);
+            }
+        }
+
+        function createPostNode(content, imageUrl, initials, authorName) {
+            const feedContainer = document.getElementById('mainBoardFeedContainer');
+            const postCard = document.createElement('div');
+            postCard.className = 'post-card';
+            
+            let imageHtml = '';
+            if (imageUrl) {
+                imageHtml = `
+                    <div class="post-image-container">
+                        <img src="${imageUrl}" alt="Uploaded image" onerror="this.parentElement.style.display='none'">
+                    </div>
+                `;
+            }
+
+            postCard.innerHTML = `
+                <div class="post-header">
+                    <div class="post-author-info">
+                        <div class="post-avatar">${initials}</div>
+                        <div>
+                            <div class="post-author-name">${authorName} (ID #${currentLoggedInId})</div>
+                            <span class="post-role-tag">${currentLoggedInRole}</span>
+                        </div>
+                    </div>
+                    <div class="post-time">Just now</div>
+                </div>
+                <div class="post-body">
+                    ${escapeHtml(content)}
+                </div>
+                ${imageHtml}
+                <div class="post-reactions">
+                    <button class="reaction-btn" onclick="toggleReaction(this)">👍 Like <span class="count">0</span></button>
+                    <button class="reaction-btn" onclick="toggleReaction(this)">🎉 Celebrate <span class="count">0</span></button>
+                    <button class="reaction-btn" onclick="toggleReaction(this)">💡 Insightful <span class="count">0</span></button>
+                </div>
+            `;
+
+            feedContainer.prepend(postCard);
+            document.getElementById('mainBoardPostForm').reset();
+            showToast('Announcement published successfully to Main Board!');
+        }
+
+        function toggleReaction(btn) {
+            const countSpan = btn.querySelector('.count');
+            let count = parseInt(countSpan.textContent);
+            if (btn.classList.contains('reacted')) {
+                btn.classList.remove('reacted');
+                countSpan.textContent = count - 1;
+            } else {
+                btn.classList.add('reacted');
+                countSpan.textContent = count + 1;
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('Referral link copied to clipboard!');
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-bubble';
+            toast.innerHTML = `<span>✓</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
